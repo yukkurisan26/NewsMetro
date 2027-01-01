@@ -90,12 +90,51 @@ namespace NewsMetro
                 {
                     kv.Value.Background = accent;
                     kv.Value.Foreground = new SolidColorBrush(Colors.White);
+                    ScrollTabIntoView(kv.Value);
                 }
                 else
                 {
                     kv.Value.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0x16, 0x1A, 0x20));
                     kv.Value.Foreground = new SolidColorBrush(Color.FromArgb(0xFF, 0xC8, 0xD0, 0xDC));
                 }
+            }
+        }
+
+        private void ScrollTabIntoView(Button activeBtn)
+        {
+            try
+            {
+                var transform = activeBtn.TransformToVisual(ChannelBar);
+                var pt = transform.TransformPoint(new Windows.Foundation.Point(0, 0));
+                var target = Math.Max(0, pt.X - 60);
+                ChannelScroll.ChangeView(target, null, null, false);
+            }
+            catch
+            {
+            }
+        }
+
+        private List<string> GetChannelOrder()
+        {
+            var order = _channels.Select(c => c.Id).ToList();
+            order.Add("saved");
+            return order;
+        }
+
+        private async void SwipeHost_ManipulationCompleted(object sender, Windows.UI.Xaml.Input.ManipulationCompletedRoutedEventArgs e)
+        {
+            var dx = e.Cumulative.Translation.X;
+            var dy = e.Cumulative.Translation.Y;
+            if (Math.Abs(dx) < 60 || Math.Abs(dx) < Math.Abs(dy) * 1.4) return;
+
+            var order = GetChannelOrder();
+            var idx = order.IndexOf(_activeChannelId);
+            if (idx < 0) return;
+
+            int nextIdx = dx < 0 ? idx + 1 : idx - 1;
+            if (nextIdx >= 0 && nextIdx < order.Count)
+            {
+                await SelectChannelAsync(order[nextIdx], false);
             }
         }
 

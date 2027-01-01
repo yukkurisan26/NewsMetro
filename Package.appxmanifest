@@ -8,7 +8,7 @@
   <Identity
     Name="NewsMetro.WP"
     Publisher="CN=C0415FFB-91CC-437B-A96F-855211BF77AD"
-    Version="1.1.0.2" />
+    Version="1.1.0.3" />
 
   <mp:PhoneIdentity
     PhoneProductId="c4e7f1a9-2b3d-4e85-9a12-7d6c5b4a3e21"

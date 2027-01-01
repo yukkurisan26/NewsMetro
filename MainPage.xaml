@@ -31,7 +31,7 @@
         </Grid>
 
         <!-- Channel Tabs (SmartNews-style Horizontal Scroll) -->
-        <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" Padding="12,4,12,6">
+        <ScrollViewer x:Name="ChannelScroll" Grid.Row="2" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" Padding="12,4,12,6">
             <StackPanel x:Name="ChannelBar" Orientation="Horizontal" />
         </ScrollViewer>
 
@@ -45,8 +45,8 @@
             <Button Grid.Column="1" Content="閉じる" Margin="8,0,0,0" Padding="10,5,10,5" Background="#222833" Foreground="White" Click="CloseSearch_Click" />
         </Grid>
 
-        <!-- Article List -->
-        <Grid Grid.Row="4">
+        <!-- Article List (supports horizontal swipe to switch channel) -->
+        <Grid x:Name="SwipeHost" Grid.Row="4" ManipulationMode="TranslateX,System" ManipulationCompleted="SwipeHost_ManipulationCompleted">
             <ProgressRing x:Name="BusyRing" Width="36" Height="36" Foreground="#00A4EF" IsActive="False" HorizontalAlignment="Center" VerticalAlignment="Center" />
             <TextBlock x:Name="EmptyText" Text="記事がありません" FontSize="15" Foreground="#9AA4B2" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
 

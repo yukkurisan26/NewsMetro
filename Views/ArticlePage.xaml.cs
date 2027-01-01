@@ -16,6 +16,11 @@ namespace NewsMetro.Views
         private NewsArticle _article;
         private bool _isSaved;
         private double _fontSize = 16;
+        private string _detectedCouponCode = string.Empty;
+
+        private static readonly System.Text.RegularExpressions.Regex CouponCodeRegex = new System.Text.RegularExpressions.Regex(
+            "(?:クーポンコード|プロモコード|キャンペーンコード|割引コード|コード)\\s*[:：\\s「『]\\s*([A-Z0-9][A-Z0-9_-]{3,24})",
+            System.Text.RegularExpressions.RegexOptions.Compiled | System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
         public ArticlePage()
         {
@@ -81,6 +86,7 @@ namespace NewsMetro.Views
                 if (!string.IsNullOrWhiteSpace(extracted.BodyText))
                 {
                     BodyTextBlock.Text = extracted.BodyText;
+                    TryDetectCouponCode(_article.Title + "\n" + extracted.BodyText);
                 }
                 else
                 {
@@ -174,6 +180,27 @@ namespace NewsMetro.Views
             }
 
             await Launcher.LaunchUriAsync(uri);
+        }
+
+        private void TryDetectCouponCode(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return;
+            var m = CouponCodeRegex.Match(text);
+            if (m.Success)
+            {
+                _detectedCouponCode = m.Groups[1].Value.Trim();
+                CouponCodeText.Text = _detectedCouponCode;
+                CouponCodeBanner.Visibility = Visibility.Visible;
+            }
+        }
+
+        private void CopyCouponCode_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(_detectedCouponCode)) return;
+            var pkg = new DataPackage();
+            pkg.SetText(_detectedCouponCode);
+            Clipboard.SetContent(pkg);
+            StatusText.Text = "クーポンコードをコピーしました: " + _detectedCouponCode;
         }
 
         private void CopyUrl_Click(object sender, RoutedEventArgs e)
