@@ -55,6 +55,7 @@ namespace NewsMetro.Models
                     _imageUrl = value;
                     OnPropertyChanged();
                     OnPropertyChanged("HasImageVisibility");
+                    OnPropertyChanged("NoImageVisibility");
                 }
             }
         }
@@ -89,6 +90,11 @@ namespace NewsMetro.Models
         public Visibility HasImageVisibility
         {
             get { return string.IsNullOrWhiteSpace(ImageUrl) ? Visibility.Collapsed : Visibility.Visible; }
+        }
+
+        public Visibility NoImageVisibility
+        {
+            get { return string.IsNullOrWhiteSpace(ImageUrl) ? Visibility.Visible : Visibility.Collapsed; }
         }
 
         public Visibility HasSummaryVisibility

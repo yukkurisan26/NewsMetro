@@ -53,30 +53,24 @@ namespace NewsMetro.Services
                     if (hasImage)
                     {
                         mediumBinding =
-                            "<binding template=\"TileMedium\">" +
-                            "<image placement=\"peek\" src=\"" + img + "\" />" +
+                            "<binding template=\"TileMedium\" hint-textStacking=\"bottom\">" +
+                            "<image placement=\"background\" hint-overlay=\"45\" src=\"" + img + "\" />" +
                             "<text hint-style=\"captionSubtle\" hint-maxLines=\"1\">" + source + "</text>" +
-                            "<text hint-style=\"caption\" hint-wrap=\"true\" hint-maxLines=\"3\">" + title + "</text>" +
+                            "<text hint-style=\"caption\" hint-wrap=\"true\" hint-maxLines=\"2\">" + title + "</text>" +
                             "</binding>";
 
                         wideBinding =
-                            "<binding template=\"TileWide\">" +
-                            "<group>" +
-                            "<subgroup hint-weight=\"38\">" +
-                            "<image src=\"" + img + "\" hint-removeMargin=\"false\" hint-align=\"stretch\" />" +
-                            "</subgroup>" +
-                            "<subgroup hint-weight=\"62\">" +
+                            "<binding template=\"TileWide\" hint-textStacking=\"bottom\">" +
+                            "<image placement=\"background\" hint-overlay=\"40\" src=\"" + img + "\" />" +
                             "<text hint-style=\"captionSubtle\" hint-maxLines=\"1\">" + subtitle + "</text>" +
-                            "<text hint-style=\"caption\" hint-wrap=\"true\" hint-maxLines=\"4\">" + title + "</text>" +
-                            "</subgroup>" +
-                            "</group>" +
+                            "<text hint-style=\"body\" hint-wrap=\"true\" hint-maxLines=\"2\">" + title + "</text>" +
                             "</binding>";
 
                         largeBinding =
-                            "<binding template=\"TileLarge\">" +
-                            "<image src=\"" + img + "\" hint-removeMargin=\"false\" />" +
+                            "<binding template=\"TileLarge\" hint-textStacking=\"bottom\">" +
+                            "<image placement=\"background\" hint-overlay=\"38\" src=\"" + img + "\" />" +
                             "<text hint-style=\"captionSubtle\" hint-maxLines=\"1\">" + subtitle + "</text>" +
-                            "<text hint-style=\"body\" hint-wrap=\"true\" hint-maxLines=\"3\">" + title + "</text>" +
+                            "<text hint-style=\"subtitle\" hint-wrap=\"true\" hint-maxLines=\"3\">" + title + "</text>" +
                             "</binding>";
                     }
                     else

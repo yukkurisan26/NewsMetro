@@ -60,26 +60,48 @@
                 </ListView.ItemContainerStyle>
                 <ListView.ItemTemplate>
                     <DataTemplate>
-                        <Border Background="#161A20" BorderBrush="#242B35" BorderThickness="1" Padding="12,10,12,10">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0" Margin="0,0,8,0">
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                        <Border Background="{Binding SourceBrush}" Padding="6,1,6,2" Margin="0,0,8,0">
-                                            <TextBlock Text="{Binding SourceName}" FontSize="10" FontWeight="SemiBold" Foreground="White" />
-                                        </Border>
-                                        <TextBlock Text="{Binding PublishedDisplay}" FontSize="11" Foreground="#9AA4B2" VerticalAlignment="Center" />
-                                    </StackPanel>
-                                    <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" Foreground="#F2F4F8" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" Margin="0,0,0,4" />
-                                    <TextBlock Text="{Binding Summary}" FontSize="12" Foreground="#9AA4B2" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" Visibility="{Binding HasSummaryVisibility}" />
-                                </StackPanel>
-                                <Border Grid.Column="1" Width="78" Height="78" Background="#0B0D10" VerticalAlignment="Top" Visibility="{Binding HasImageVisibility}">
+                        <Border Background="#161A20" BorderBrush="#242B35" BorderThickness="1">
+                            <StackPanel>
+                                <!-- Big Hero Image with Overlaid Source & Headline (shown when image available) -->
+                                <Grid Height="175" Visibility="{Binding HasImageVisibility}" Background="#0B0D10">
                                     <Image Source="{Binding ImageUrl}" Stretch="UniformToFill" />
-                                </Border>
-                            </Grid>
+                                    <Rectangle>
+                                        <Rectangle.Fill>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="#00000000" Offset="0.0" />
+                                                <GradientStop Color="#44000000" Offset="0.45" />
+                                                <GradientStop Color="#DD000000" Offset="1.0" />
+                                            </LinearGradientBrush>
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+                                    <StackPanel VerticalAlignment="Bottom" Padding="12,8,12,10">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <Border Background="{Binding SourceBrush}" Padding="6,1,6,2" Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding SourceName}" FontSize="10" FontWeight="SemiBold" Foreground="White" />
+                                            </Border>
+                                            <TextBlock Text="{Binding PublishedDisplay}" FontSize="11" Foreground="#E0E6F0" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Title}" FontSize="17" FontWeight="SemiBold" Foreground="White" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Text-only / Summary area -->
+                                <StackPanel Padding="12,9,12,10">
+                                    <StackPanel Visibility="{Binding HasImageVisibility}" >
+                                        <TextBlock Text="{Binding Summary}" FontSize="12" Foreground="#B4BDCB" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" Visibility="{Binding HasSummaryVisibility}" />
+                                    </StackPanel>
+                                    <StackPanel Visibility="{Binding NoImageVisibility}">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                            <Border Background="{Binding SourceBrush}" Padding="6,1,6,2" Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding SourceName}" FontSize="10" FontWeight="SemiBold" Foreground="White" />
+                                            </Border>
+                                            <TextBlock Text="{Binding PublishedDisplay}" FontSize="11" Foreground="#9AA4B2" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" Foreground="#F2F4F8" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" Margin="0,0,0,4" />
+                                        <TextBlock Text="{Binding Summary}" FontSize="12" Foreground="#9AA4B2" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" Visibility="{Binding HasSummaryVisibility}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
                         </Border>
                     </DataTemplate>
                 </ListView.ItemTemplate>
